@@ -1,22 +1,6 @@
 {
-  "current_post_ts": "1794246977.234359",
-  "signups": [
-    {
-      "user_id": "U01V6FFGHPZ",
-      "display_name": "Cheng Tang",
-      "ts": "1794247002.513769"
-    },
-    {
-      "user_id": "U01NGU383D3",
-      "display_name": "Jack Gabel",
-      "ts": "1794247014.852169"
-    },
-    {
-      "user_id": "W01BBRCFPV2",
-      "display_name": "Ruidong Chen",
-      "ts": "1794249559.137389"
-    }
-  ],
+  "current_post_ts": "1795441773.368469",
+  "signups": [],
   "monthly_lunchers": {
     "U01V6FFGHPZ": "2026-11",
     "U05H71F1J3E": "2026-09",
@@ -63,7 +47,7 @@
     "1794247014.852169",
     "1794249559.137389"
   ],
-  "window_open": false,
+  "window_open": true,
   "history": [
     {
       "date": "2026-09-14",
@@ -129,5 +113,5 @@
       ]
     }
   ],
-  "last_invite_date": "2026-11-09"
+  "last_invite_date": "2026-11-23"
 }
