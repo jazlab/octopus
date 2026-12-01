@@ -1,25 +1,42 @@
 {
   "current_post_ts": "1796056340.782699",
-  "signups": [],
+  "signups": [
+    {
+      "user_id": "W010RT6URHP",
+      "display_name": "Nicholas Watters",
+      "ts": "1796056607.819709"
+    },
+    {
+      "user_id": "U07C1RM0BTR",
+      "display_name": "Chiara Caraccio",
+      "ts": "1796057900.087249"
+    },
+    {
+      "user_id": "U0B42B2MRCP",
+      "display_name": "Srinidhi Naidu",
+      "ts": "1796058387.000509"
+    }
+  ],
   "monthly_lunchers": {
     "U01V6FFGHPZ": "2026-11",
     "U05H71F1J3E": "2026-09",
     "W01BBRCFPV2": "2026-11",
     "U07BC3HK63T": "2026-11",
-    "U0B42B2MRCP": "2026-09",
+    "U0B42B2MRCP": "2026-12",
     "U0BMHCPCL1M": "2026-09",
     "U01NGU383D3": "2026-11",
     "U040EG95ULU": "2026-09",
     "U03HTFJPQDT": "2026-09",
     "W01145DTHS6": "2026-11",
-    "W010RT6URHP": "2026-10",
+    "W010RT6URHP": "2026-12",
     "U0B4MD0F760": "2026-10",
     "U03F3EGR3BL": "2026-10",
     "W011DGGP7KQ": "2026-10",
     "U08SNK2GVB4": "2026-10",
     "U02366JMJAY": "2026-10",
     "U09FQ06R8KB": "2026-10",
-    "U0AV7BN6QJZ": "2026-11"
+    "U0AV7BN6QJZ": "2026-11",
+    "U07C1RM0BTR": "2026-12"
   },
   "seen_ts": [
     "1789403082.609489",
@@ -45,9 +62,12 @@
     "1793671098.656139",
     "1794247002.513769",
     "1794247014.852169",
-    "1794249559.137389"
+    "1794249559.137389",
+    "1796056607.819709",
+    "1796057900.087249",
+    "1796058387.000509"
   ],
-  "window_open": true,
+  "window_open": false,
   "history": [
     {
       "date": "2026-09-14",
@@ -110,6 +130,14 @@
         "Cheng Tang",
         "Jack Gabel",
         "Ruidong Chen"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "members": [
+        "Nicholas Watters",
+        "Chiara Caraccio",
+        "Srinidhi Naidu"
       ]
     }
   ],
