@@ -178,7 +178,7 @@ def send_weekly_invitation():
             "Reply *🐙* or *in* to sign up. "
             "All names are visible so you can see who's already in "
             "before committing.\n\n"
-            f"_Window closes Tuesday ({tuesday_str}) 9am. 3 spots — once they're filled, sign-ups close. "
+            f"_Window closes {tuesday:%A} ({tuesday_str}) 9am. 3 spots — once they're filled, sign-ups close. "
             "If you lunched this month, your spot opens again next month._"
         )
     )
@@ -293,10 +293,9 @@ def _update_post_with_signups(channel_id, state):
     names = " · ".join(s["display_name"] for s in state["signups"])
     remaining = MAX_SIGNUPS - len(state["signups"])
 
-    # date strings for the message (Boston time, handles EDT/EST automatically)
-    today = datetime.now(BOSTON_TZ)
-    # find the Monday of this week
-    monday = today - timedelta(days=today.weekday())
+    # date strings for the message — anchored to the invite day, which can
+    # be Tuesday if the Monday runs were throttled away
+    monday = datetime.strptime(state["last_invite_date"], "%Y-%m-%d")
     monday_str = monday.strftime("%b %-d")
     tuesday = monday + timedelta(days=1)
     tuesday_str = tuesday.strftime("%b %-d")
@@ -316,7 +315,7 @@ def _update_post_with_signups(channel_id, state):
                 "before committing.\n\n"
                 f"*Already in:* {names}\n"
                 f"*Spots remaining:* {remaining}\n\n"
-                f"_Window closes Tuesday ({tuesday_str}) 9am. 3 spots — once they're filled, sign-ups close. "
+                f"_Window closes {tuesday:%A} ({tuesday_str}) 9am. 3 spots — once they're filled, sign-ups close. "
                 "If you lunched this month, your spot opens again next month._"
             )
         )
@@ -422,30 +421,34 @@ def _confirm_match(channel_id, state):
 # ══════════════════════════════════════════════════════════════════════════════
 
 def auto():
-    """Pick the right command based on Boston time.
+    """Pick the right command based on Boston time and state.
 
-    Monday  8am-4pm → invite (wide window; state guard prevents double-invite)
-    Tuesday 8am-4pm → close
-    Everything else → poll
+    GitHub throttles scheduled runs to every few hours, so whole days can
+    pass with no run in a given window. Decisions therefore catch up on the
+    next run instead of requiring a run inside a narrow time slot:
+
+    Open window, invited before today, after 8am → close
+    No invite yet this week, any time Mon       → invite
+    Still no invite (Mon runs all missed), Tue  → invite late (catch-up)
+    Everything else                             → poll
     """
     now = datetime.now(BOSTON_TZ)
-    day = now.weekday()   # 0=Mon, 1=Tue
-    hour = now.hour
+    today_str = now.strftime("%Y-%m-%d")
+    monday_str = (now - timedelta(days=now.weekday())).strftime("%Y-%m-%d")
+    stamp = now.strftime("%A %I:%M %p %Z")
     state = load_state()
+    last_invite = state.get("last_invite_date") or ""
 
-    if day == 0 and 8 <= hour < 16:
-        today_str = now.strftime("%Y-%m-%d")
-        if state.get("last_invite_date") == today_str:
-            logger.info(f"Auto: Monday {now.strftime('%I:%M %p %Z')} → already invited today, poll")
-            poll()
-        else:
-            logger.info(f"Auto: Monday {now.strftime('%I:%M %p %Z')} → invite")
-            send_weekly_invitation()
-    elif day == 1 and 8 <= hour < 16:
-        logger.info(f"Auto: Tuesday {now.strftime('%I:%M %p %Z')} → close")
+    if state.get("window_open") and last_invite < today_str and now.hour >= 8:
+        logger.info(f"Auto: {stamp} → close (invited {last_invite})")
         close_window()
+
+    invite_due = last_invite < monday_str and now.weekday() <= 1
+    if invite_due:
+        logger.info(f"Auto: {stamp} → invite (last invite {last_invite or 'never'})")
+        send_weekly_invitation()
     else:
-        logger.info(f"Auto: {now.strftime('%A %I:%M %p %Z')} → poll")
+        logger.info(f"Auto: {stamp} → poll")
         poll()
 
 
