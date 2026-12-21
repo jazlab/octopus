@@ -5,6 +5,11 @@
       "user_id": "W01BBRCFPV2",
       "display_name": "Ruidong Chen",
       "ts": "1797857432.863849"
+    },
+    {
+      "user_id": "U0CPCPDCT0Q",
+      "display_name": "Nahyun Lee",
+      "ts": "1797869516.024759"
     }
   ],
   "monthly_lunchers": {
@@ -56,7 +61,8 @@
     "1796056607.819709",
     "1796057900.087249",
     "1796058387.000509",
-    "1797857432.863849"
+    "1797857432.863849",
+    "1797869516.024759"
   ],
   "window_open": true,
   "history": [
