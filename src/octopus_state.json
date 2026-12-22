@@ -15,7 +15,7 @@
   "monthly_lunchers": {
     "U01V6FFGHPZ": "2026-11",
     "U05H71F1J3E": "2026-09",
-    "W01BBRCFPV2": "2026-11",
+    "W01BBRCFPV2": "2026-12",
     "U07BC3HK63T": "2026-11",
     "U0B42B2MRCP": "2026-12",
     "U0BMHCPCL1M": "2026-09",
@@ -31,7 +31,8 @@
     "U02366JMJAY": "2026-10",
     "U09FQ06R8KB": "2026-10",
     "U0AV7BN6QJZ": "2026-11",
-    "U07C1RM0BTR": "2026-12"
+    "U07C1RM0BTR": "2026-12",
+    "U0CPCPDCT0Q": "2026-12"
   },
   "seen_ts": [
     "1789403082.609489",
@@ -64,7 +65,7 @@
     "1797857432.863849",
     "1797869516.024759"
   ],
-  "window_open": true,
+  "window_open": false,
   "history": [
     {
       "date": "2026-09-14",
@@ -135,6 +136,13 @@
         "Nicholas Watters",
         "Chiara Caraccio",
         "Srinidhi Naidu"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "members": [
+        "Ruidong Chen",
+        "Nahyun Lee"
       ]
     }
   ],
